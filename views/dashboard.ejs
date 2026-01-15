@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>Instagram Analytics</h1>
+    <a href="/logout" class="logout">Déconnexion</a>
+</div>
+
+<div class="container">
+
+    <!-- ✔ Formulaire corrigé avec le bon chemin POST -->
+    <form class="search-box" action="/instagram/search" method="POST">
+        <input name="username" placeholder="Nom du profil Instagram" required>
+        <button>Analyser</button>
+    </form>
+
+    <% if (typeof profile !== "undefined" && profile) { %>
+
+    <div class="profile-card">
+        <img src="<%= profile.pic %>">
+        <div class="profile-info">
+            <h2>@<%= profile.username %></h2>
+            <p><%= profile.bio %></p>
+
+            <div class="profile-stats">
+                <div class="stat">
+                    <strong>Followers</strong><br>
+                    <%= profile.followers %>
+                </div>
+                <div class="stat">
+                    <strong>Posts</strong><br>
+                    <%= profile.posts.length %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <h3>Statistiques des posts</h3>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Likes</th>
+                <th>Commentaires</th>
+            </tr>
+            <% profile.posts.forEach((p, index) => { %>
+            <tr>
+                <td><%= index + 1 %></td>
+                <td><%= p.node.edge_liked_by.count %></td>
+                <td><%= p.node.edge_media_to_comment.count %></td>
+            </tr>
+            <% }) %>
+        </table>
+    </div>
+
+    <% } %>
+
+</div>
+
+</body>
+</html>

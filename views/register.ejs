@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription</title>
+    <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+
+<div class="auth-container">
+    <h2>Créer un compte</h2>
+
+    <form method="POST">
+        <div class="row">
+            <input name="firstName" placeholder="Prénom" required>
+            <input name="lastName" placeholder="Nom" required>
+        </div>
+
+        <input type="email" name="email" placeholder="Adresse email" required>
+
+        <div class="row">
+            <input type="password" name="password" placeholder="Mot de passe" required>
+            <input type="password" name="confirmPassword" placeholder="Confirmer" required>
+        </div>
+
+        <input name="phone" placeholder="Téléphone">
+
+        <select name="country" required>
+            <option value="">Pays</option>
+            <option>Maroc</option>
+            <option>France</option>
+            <option>Canada</option>
+            <option>Belgique</option>
+        </select>
+
+        <button>Créer le compte</button>
+    </form>
+
+    <div class="auth-footer">
+        Déjà un compte ?
+        <a href="/login">Connexion</a>
+    </div>
+</div>
+
+</body>
+</html>
