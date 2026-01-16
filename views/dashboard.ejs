@@ -14,54 +14,33 @@
 
 <div class="container">
 
-    <!-- ✔ Formulaire corrigé avec le bon chemin POST -->
+    <!-- Formulaire unique -->
     <form class="search-box" action="/instagram/search" method="POST">
-        <input name="username" placeholder="Nom du profil Instagram" required>
-        <button>Analyser</button>
+        <input 
+          type="text"
+          name="username"
+          placeholder="Nom du profil Instagram"
+          value="<%= profile ? profile.username : '' %>"
+          required
+        >
+        <button type="submit">Analyser</button>
     </form>
 
-    <% if (typeof profile !== "undefined" && profile) { %>
+    <% if (profile) { %>
+      <h2><%= profile.username %></h2>
+      <img src="<%= profile.profilePicUrl %>" width="120">
 
-    <div class="profile-card">
-        <img src="<%= profile.pic %>">
-        <div class="profile-info">
-            <h2>@<%= profile.username %></h2>
-            <p><%= profile.bio %></p>
+      <ul>
+        <li>Followers : <%= profile.followersCount %></li>
+        <li>Following : <%= profile.followsCount %></li>
+        <li>Posts : <%= profile.postsCount %></li>
+      </ul>
+    <% } %>
 
-            <div class="profile-stats">
-                <div class="stat">
-                    <strong>Followers</strong><br>
-                    <%= profile.followers %>
-                </div>
-                <div class="stat">
-                    <strong>Posts</strong><br>
-                    <%= profile.posts.length %>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="table-card">
-        <h3>Statistiques des posts</h3>
-        <table>
-            <tr>
-                <th>#</th>
-                <th>Likes</th>
-                <th>Commentaires</th>
-            </tr>
-            <% profile.posts.forEach((p, index) => { %>
-            <tr>
-                <td><%= index + 1 %></td>
-                <td><%= p.node.edge_liked_by.count %></td>
-                <td><%= p.node.edge_media_to_comment.count %></td>
-            </tr>
-            <% }) %>
-        </table>
-    </div>
-
+    <% if (error) { %>
+      <p style="color:red"><%= error %></p>
     <% } %>
 
 </div>
-
 </body>
 </html>

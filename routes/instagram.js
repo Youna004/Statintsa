@@ -1,52 +1,83 @@
-const express = require("express");
-const axios = require("axios");
-
+/*const express = require("express");
 const router = express.Router();
+const { getInstagramProfile } = require("../services/apifyService");
+const isAuthenticated = require("../middlewares/authMiddleware");
 
-/* =========================
-   Middleware d'authentification
-========================= */
-function isAuthenticated(req, res, next) {
-    if (!req.session.user) {
-        return res.redirect("/login");
-    }
-    next();
-}
-
-/* =========================
-   Dashboard
-========================= */
+// Dashboard
 router.get("/dashboard", isAuthenticated, (req, res) => {
-    res.render("dashboard", { profile: null });
+  res.render("dashboard", {
+    profile: null,
+    error: null,
+    user: req.session.user
+  });
 });
 
-/* =========================
-   Recherche Instagram
-========================= */
+// Recherche Instagram
+router.post("/search", isAuthenticated, async (req, res) => {
+  try {
+    const { username } = req.body;
+
+    if (!username) {
+      return res.render("dashboard", {
+        error: "Nom d'utilisateur requis",
+        profile: null,
+        user: req.session.user
+      });
+    }
+
+    const profile = await getInstagramProfile(username);
+
+    if (!profile) {
+      return res.render("dashboard", {
+        error: "Profil introuvable",
+        profile: null,
+        user: req.session.user
+      });
+    }
+
+    res.render("dashboard", {
+      profile,
+      error: null,
+      user: req.session.user
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.render("dashboard", {
+      error: "Erreur lors de la récupération des données Instagram",
+      profile: null,
+      user: req.session.user
+    });
+  }
+});
+
+module.exports = router;*/
+
+const express = require("express");
+const router = express.Router();
+const { getInstagramProfile } = require("../services/apifyService");
+const isAuthenticated = require("../middlewares/authMiddleware");
+
+// Dashboard
+router.get("/dashboard", isAuthenticated, (req, res) => {
+    res.render("dashboard", { profile: null, error: null });
+});
+
+// Recherche Instagram
 router.post("/search", isAuthenticated, async (req, res) => {
     try {
-        const url = `https://www.instagram.com/${req.body.username}/?__a=1&__d=dis`;
+        const { username } = req.body;
 
-        const response = await axios.get(url, {
-            headers: {
-                "User-Agent": "Mozilla/5.0"
-            }
-        });
+        if (!username) return res.render("dashboard", { error: "Nom d'utilisateur requis", profile: null });
 
-        const user = response.data.graphql.user;
+        const profile = await getInstagramProfile(username);
 
-        res.render("dashboard", {
-            profile: {
-                username: user.username,
-                bio: user.biography,
-                pic: user.profile_pic_url_hd,
-                followers: user.edge_followed_by.count,
-                posts: user.edge_owner_to_timeline_media.edges
-            }
-        });
-    } catch (error) {
-        console.error(error.message);
-        res.send("Profil introuvable ou bloqué");
+        if (!profile) return res.render("dashboard", { error: "Profil introuvable", profile: null });
+
+        res.render("dashboard", { profile, error: null });
+    } catch (err) {
+        console.error(err);
+        res.render("dashboard", { error: "Erreur lors de la récupération des données Instagram", profile: null });
     }
 });
 
